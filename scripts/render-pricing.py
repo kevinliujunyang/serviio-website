@@ -168,6 +168,7 @@ def update():
         html=html.replace(old,new).replace(previous,new)
         html=html.replace('<span>月费与开通费</span>','<span>单项电话服务月费</span>') if zh else html.replace('<span>Monthly &amp; setup fees</span>','<span>Phone-only subscription</span>')
         html=html.replace('/assets/js/pricing.js?v=20261121', '/assets/js/pricing.js?v=20261130')
+        html=html.replace('/assets/css/pricing.css?v=20261121', '/assets/css/pricing.css?v=20261130b')
         path.write_text(html)
 
 if __name__=='__main__': update()

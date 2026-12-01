@@ -27,10 +27,11 @@
 .pricing-fee{font-size:14px;font-weight:650;line-height:1.6}
 .pricing-description{font-size:16px;line-height:1.65;color:#525d70;min-height:112px;padding-bottom:22px;margin:0}
 .pricing-features{border-top:1px solid #e7e2f0;padding-top:25px;flex:1;margin-bottom:30px}
-.pricing-feature-label{font-size:14px;font-weight:750;line-height:1.6;margin-bottom:18px}
+.pricing-feature-label,.pricing-inherited-label,.pricing-additions-label{font-size:14px;font-weight:750;line-height:1.6;color:inherit;letter-spacing:normal;text-transform:none;margin:0 0 18px}
 .pricing-features ul{display:flex;flex-direction:column;gap:15px;margin:0;padding:0;list-style:none}
-.pricing-features li{position:relative;padding-left:27px;font-size:16px;line-height:1.5}
-.pricing-features li::before{content:'✓';position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:5px;background:#eeeafa;color:#5142cf;font-size:13px;font-weight:800;text-align:center;line-height:18px}
+.pricing-features li{position:relative;padding-left:27px;font-size:16px;font-weight:400;line-height:1.5}
+.pricing-features li::before{content:'✓';position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:5px;background:#eeeafa;color:#5142cf;font-size:13px;font-weight:800;text-align:center;line-height:18px}
+.pricing-inherited{margin-bottom:26px}
 .pricing-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;border:1px solid #5142cf;border-radius:10px;background:#5142cf;color:#fff;font-size:15px;font-weight:700;text-align:center;transition:background .15s}
 .pricing-cta:hover{background:#4032ac;color:#fff}
 .pricing-cta:disabled{background:#efedf5;border-color:#e0dce9;color:#6e6680;cursor:default}
@@ -39,23 +40,6 @@
 .pricing-card-featured .pricing-unit,.pricing-card-featured .pricing-billing,.pricing-card-featured .pricing-description{color:#e5e0ff}
 .pricing-card-featured .pricing-features{border-color:#ffffff40}
 .pricing-card-featured .pricing-features li::before{background:#ffffff24;color:#fff}
-.pricing-inherited{padding:16px;background:#f6f4fb;border:1px solid #e9e4f3;border-radius:13px;margin-bottom:26px}
-.pricing-inherited-label{font-size:12px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#6d6384;margin:0 0 12px}
-.pricing-inherited ul{gap:10px}
-.pricing-inherited li{font-size:14px;line-height:1.6;color:#525d70;padding-left:23px;font-weight:500}
-.pricing-inherited li::before{background:transparent;color:#857b9c;font-size:12px;width:15px;height:18px;line-height:18px}
-.pricing-additions-label{font-size:14px;line-height:1.5;font-weight:800;color:#5142cf;margin:0 0 19px;display:flex;align-items:center;gap:10px}
-.pricing-additions-label::after{content:'';height:1px;background:#ddd5f0;flex:1;min-width:15px}
-.pricing-additions ul{gap:19px}
-.pricing-additions li{font-weight:600;padding-left:31px;line-height:1.6}
-.pricing-additions li::before{content:'+';font-size:18px;font-weight:600;border:1px solid #d8cff5;border-radius:50%;width:22px;height:22px;line-height:19px;top:2px;color:#5142cf;background:#f1edfc}
-.pricing-card-featured .pricing-inherited{background:#ffffff0d;border-color:#ffffff2b}
-.pricing-card-featured .pricing-inherited-label{color:#d8d0ff}
-.pricing-card-featured .pricing-inherited li{color:#e5e0ff}
-.pricing-card-featured .pricing-inherited li::before{background:transparent;color:#c4b9ff}
-.pricing-card-featured .pricing-additions-label{color:#fff}
-.pricing-card-featured .pricing-additions-label::after{background:#ffffff38}
-.pricing-card-featured .pricing-additions li::before{background:#fff;border-color:#fff;color:#4939bc}
 .pricing-card-featured .pricing-cta{background:#fff;border-color:#fff;color:#4939bc}
 .pricing-card-featured .pricing-cta:hover{background:#f0edff}
 .pricing-card-upcoming .pricing-amount{font-size:38px}
