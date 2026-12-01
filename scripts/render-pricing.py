@@ -24,8 +24,7 @@ DIGITAL = [
  ('Online cart, supported checkout and order confirmations', '在线购物车、支持的结账方式与订单确认'),
  ('Delivery fleet integration with quotes from available providers', '对接配送服务商，获取可用报价'),
 ]
-BUSINESS = [
- ('Full AI Digital Acceleration service', '完整 AI 数字增长服务'),
+ADVANCED_PHONE = [
  ('Full AI Phone Ordering Assistant service', '完整 AI 电话接单助手服务'),
  ('Customer profiles and saved preferences', '顾客档案与偏好记录'),
  ('Fast repeat ordering from previous orders', '基于历史订单快速复购'),
@@ -33,6 +32,10 @@ BUSINESS = [
  ('Personalized upselling based on customer preferences', '基于顾客偏好的个性化加购推荐'),
  ('Book, modify and cancel reservations', '预订、修改和取消订位'),
  ('Phone waitlist check-in: join, check and remove', '电话排队登记：加入、查询和移除'),
+]
+BUSINESS = [
+ ('Full AI Digital Acceleration service', '完整 AI 数字增长服务'),
+ ('Full Advanced AI Phone Ordering plan', '完整高级 AI 电话接单方案'),
 ]
 PRO = [
  ('Full AI Business plan', '完整 AI Business 方案'),
@@ -67,6 +70,9 @@ PLANS = [
  dict(id='phone', name=('AI Phone Ordering Assistant','AI 电话接单助手'), type='percent', features=PHONE,
       description=('Every call answered. Pickup orders taken, confirmed and connected to your restaurant.','接听每一通来电，处理自取订单、确认需求并连接餐厅流程。'),
       caption=('of phone sales','电话订单销售额'), product='phone'),
+ dict(id='advanced-phone', name=('Advanced AI Phone Ordering','高级 AI 电话接单'), type='fixed', monthly=99, features=ADVANCED_PHONE,
+      description=('All the phone ordering essentials, plus personalized service, repeat orders, reservations and phone waitlists.','包含基础电话接单的全部功能，并提供个性化服务、快速复购、订位与电话排队。'),
+      product='phone'),
  dict(id='digital', name=('AI Digital Acceleration','AI 数字增长'), type='percent', features=DIGITAL,
       description=('Your own ordering website and conversational ordering channels, connected to your POS.','专属点餐网站与 AI 对话点餐渠道，连接您的 POS。'),
       caption=('of digital sales','数字订单销售额'), product='assistant'),
@@ -95,6 +101,10 @@ def render(zh=False):
             amount='2%'; unit=plan['caption'][n]
             billing=t('No monthly subscription.','无月费。')
             fee=t('Only on completed '+('phone' if plan['id']=='phone' else 'digital')+' orders.','仅按已完成的'+('电话' if plan['id']=='phone' else '数字')+'订单收费。')
+        elif kind=='fixed':
+            amount='$'+str(plan['monthly']); unit=t('/month','/月')
+            billing=t('Billed monthly.','按月支付。')
+            fee=t('No phone-order commission. Replaces the 2% phone-order fee.','电话订单不收佣金，取代 2% 电话订单费。')
         elif kind=='subscription':
             amount='$'+str(plan['annual']); unit=t('/month','/月')
             billing=t(f"${plan['annual']*12:,} billed annually. Or ${plan['monthly']}/month monthly.",f"按年支付 ${plan['annual']*12:,}。按月支付为 ${plan['monthly']}/月。")
@@ -108,13 +118,16 @@ def render(zh=False):
             billing=t('Volume pricing for multi-location groups.','适用于多门店集团的规模定价。')
             fee=t('Subscription and order fees quoted together.','订阅与订单费用一并报价。')
         attrs = f' data-annual="{plan["annual"]}" data-monthly="{plan["monthly"]}"' if kind=='subscription' else ''
-        action = f'<button class="pricing-cta" type="button" disabled>{t("Coming soon","即将推出")}</button>' if kind=='coming' else f'<a class="pricing-cta" href="#message" data-inquiry="demo" data-product="{plan["product"]}" data-pricing-plan="{escape(plan["name"][0])}">{t("Talk to sales","联系销售") if kind=="custom" else t("Request a demo","预约演示")}</a>'
-        inherited_count = {'business':2, 'pro':1, 'white':1}.get(plan['id'],0)
+        billing_attr = ' data-pricing-billing="monthly"' if kind=='fixed' else ''
+        action = f'<button class="pricing-cta" type="button" disabled>{t("Coming soon","即将推出")}</button>' if kind=='coming' else f'<a class="pricing-cta" href="#message" data-inquiry="demo" data-product="{plan["product"]}" data-pricing-plan="{escape(plan["name"][0])}"{billing_attr}>{t("Talk to sales","联系销售") if kind=="custom" else t("Request a demo","预约演示")}</a>'
+        inherited_count = {'advanced-phone':1, 'business':2, 'pro':1, 'white':1}.get(plan['id'],0)
         if inherited_count:
             inherited = ''.join('<li>'+escape(item[n])+'</li>' for item in plan['features'][:inherited_count])
             additions = ''.join('<li>'+escape(item[n])+'</li>' for item in plan['features'][inherited_count:])
             feature_markup = f'''<div class="pricing-inherited"><p class="pricing-inherited-label">{t('Already included','完整包含')}</p><ul>{inherited}</ul></div>
  <div class="pricing-additions"><p class="pricing-additions-label">{t('Added in this plan','此方案新增')}</p><ul>{additions}</ul></div>'''
+            if not additions:
+                feature_markup = f'<div class="pricing-inherited"><p class="pricing-inherited-label">{t("Already included","完整包含")}</p><ul>{inherited}</ul></div>'
         else:
             feature_markup = f'''<p class="pricing-feature-label">{plan.get('feature_label',('Your service:','服务内容：'))[n]}</p><ul>{''.join('<li>'+escape(item[n])+'</li>' for item in plan['features'])}</ul>'''
         cards.append(f'''<article class="pricing-card{' pricing-card-featured' if plan.get('featured') else ''}{' pricing-card-upcoming' if kind=='coming' else ''}" aria-labelledby="plan-{plan['id']}">
@@ -127,10 +140,10 @@ def render(zh=False):
     return f'''<section id="pricing" class="pricing-section" aria-labelledby="pricing-title" data-locale="{'zh' if zh else 'en'}">
  <div class="pricing-wrap">
   <div class="pricing-heading"><div><p class="pricing-eyebrow">{t('SERVIIO PRICING','SERVIIO 价格方案')}</p><h2 id="pricing-title">{t('Start with one service.<br><span>Grow with the whole team.</span>','从单项服务开始。<br><span>与 Serviio 一起成长。</span>')}</h2><p class="pricing-intro">{t('Phone, digital, or a plan that brings it all together. Choose what your restaurant needs today.','电话、数字点餐，或整合两者的组合方案。选择餐厅现在需要的服务。')}</p></div><div class="pricing-billing-control" role="group" aria-label="{t('Billing frequency','付款周期')}"><button type="button" data-billing="annual" aria-pressed="true">{t('Yearly','按年支付')}<span>{t('Save up to 20%','节省约 20%')}</span></button><button type="button" data-billing="monthly" aria-pressed="false">{t('Monthly','按月支付')}</button></div></div>
-  <div class="pricing-navigation"><p>{t('Six ways to work with Serviio. Scroll to explore.','六种合作方式，滑动浏览全部方案。')}</p><div class="pricing-scroll-controls"><button type="button" data-pricing-direction="-1" aria-label="{t('Previous pricing plans','前面的方案')}">{t('Previous','上一组')}</button><button type="button" data-pricing-direction="1" aria-label="{t('Next pricing plans','后面的方案')}">{t('Next','下一组')}</button></div></div>
-  <div class="pricing-track" tabindex="0" role="region" aria-label="{t('Pricing plans, scroll horizontally to explore all six','价格方案，可左右滚动查看全部六种方案')}">{''.join(cards)}</div>
+  <div class="pricing-navigation"><p>{t('Seven ways to work with Serviio. Scroll to explore.','七种合作方式，滑动浏览全部方案。')}</p><div class="pricing-scroll-controls"><button type="button" data-pricing-direction="-1" aria-label="{t('Previous pricing plans','前面的方案')}">{t('Previous','上一组')}</button><button type="button" data-pricing-direction="1" aria-label="{t('Next pricing plans','后面的方案')}">{t('Next','下一组')}</button></div></div>
+  <div class="pricing-track" tabindex="0" role="region" aria-label="{t('Pricing plans, scroll horizontally to explore all seven','价格方案，可左右滚动查看全部七种方案')}">{''.join(cards)}</div>
   <p class="pricing-position" aria-live="polite" aria-atomic="true"></p>
-  <div class="pricing-footnotes"><p><strong>{t('Clear fees. Connected channels.','费用清楚，渠道互联。')}</strong> {t('USD per restaurant location. The 2% digital fee covers website and AI-platform orders; a phone order is not charged again as a digital order. Payment processing, delivery, ad spend and paid third-party subscriptions are separate.','以美元按餐厅门店计价。2% 数字订单费适用于网站与 AI 平台订单；电话订单不会再按数字订单重复收费。支付处理、配送、广告支出及付费第三方订阅另计。')}</p><p>{t('Pricing preview. Plan availability, phone usage allowances, supported POS integrations and feature readiness are confirmed before activation. ChatGPT, Claude, reservations, review replies and campaign automation depend on supported access and restaurant authorization. White Glove is coming soon.','方案价格预览。开通前确认方案可用性、电话用量、POS 对接与功能就绪情况。ChatGPT、Claude、订位、评价回复及营销自动化依赖支持的接口与餐厅授权。White Glove 即将推出。')}</p></div>
+  <div class="pricing-footnotes"><p><strong>{t('Clear fees. Connected channels.','费用清楚，渠道互联。')}</strong> {t('USD per restaurant location. Advanced AI Phone Ordering is $99/month with no phone-order commission. The 2% digital fee covers website and AI-platform orders; a phone order is not charged again as a digital order. Payment processing, delivery, ad spend and paid third-party subscriptions are separate.','以美元按餐厅门店计价。高级 AI 电话接单为 $99/月，电话订单不收佣金。2% 数字订单费适用于网站与 AI 平台订单；电话订单不会再按数字订单重复收费。支付处理、配送、广告支出及付费第三方订阅另计。')}</p><p>{t('Pricing preview. Plan availability, phone usage allowances, supported POS integrations and feature readiness are confirmed before activation. ChatGPT, Claude, reservations, review replies and campaign automation depend on supported access and restaurant authorization. White Glove is coming soon.','方案价格预览。开通前确认方案可用性、电话用量、POS 对接与功能就绪情况。ChatGPT、Claude、订位、评价回复及营销自动化依赖支持的接口与餐厅授权。White Glove 即将推出。')}</p></div>
  </div>
 </section>'''
 
@@ -139,15 +152,22 @@ def update():
         path=ROOT/file; html=path.read_text()
         start=html.index('    <section id="pricing"')
         end=html.index('    <section class="home-demo"',start)
-        html=html[:start]+'    '+render(zh)+'\n\n'+html[end:]
+        section=render(zh)
+        booking='/zh/book-demo/' if zh else '/book-demo/'
+        if f'href="{booking}"' in html[start:end]:
+            section=section.replace('href="#message"', f'href="{booking}"')
+        html=html[:start]+'    '+section+'\n\n'+html[end:]
         if '/assets/css/pricing.css' not in html:
             html=html.replace('</head>','    <link rel="stylesheet" href="/assets/css/pricing.css?v=20261121">\n</head>')
         if '/assets/js/pricing.js' not in html:
             html=html.replace('</body>','    <script src="/assets/js/pricing.js?v=20261121"></script>\n</body>')
         old = '无合约、无取消费。免费试用结束后，仅对已提交订单收取 2% 的费用；您可选择由顾客支付或自行承担，并可随时取消。我们会在 24 小时内把号码转回您原来的线路。' if zh else "No contracts, no cancellation fees. After your free trial, the 2% fee applies only to submitted orders. You can pass it to customers or absorb it, and you can cancel anytime. We'll forward your number back to your old line within 24 hours."
         new = '单项电话与数字服务按相关渠道已完成订单收费 2%，无月费。AI Business 和 Business Pro 可选择按年或按月支付，另收数字订单销售额的 2%。年付周期、用量、开通和取消条款会在开通前确认。White Glove 即将推出，定制方案另行报价。' if zh else 'Individual phone and digital services charge 2% on completed orders in the relevant channel, with no monthly subscription. AI Business and Business Pro offer yearly or monthly billing plus 2% digital sales. Billing periods, usage, activation and cancellation terms are confirmed before activation. White Glove is coming soon; Custom plans are quoted separately.'
-        html=html.replace(old,new)
+        previous = new
+        new = new.replace('AI Business 和 Business Pro 可选择', '高级 AI 电话接单为 $99/月，取代 2% 电话订单费，不收电话订单佣金。AI Business 包含完整高级 AI 电话接单方案与 AI 数字增长服务。AI Business 和 Business Pro 可选择') if zh else new.replace('AI Business and Business Pro offer', 'Advanced AI Phone Ordering costs $99/month with no phone-order commission, replacing the 2% phone-order fee. AI Business includes the full Advanced AI Phone Ordering plan and AI Digital Acceleration service. AI Business and Business Pro offer')
+        html=html.replace(old,new).replace(previous,new)
         html=html.replace('<span>月费与开通费</span>','<span>单项电话服务月费</span>') if zh else html.replace('<span>Monthly &amp; setup fees</span>','<span>Phone-only subscription</span>')
+        html=html.replace('/assets/js/pricing.js?v=20261121', '/assets/js/pricing.js?v=20261130')
         path.write_text(html)
 
 if __name__=='__main__': update()

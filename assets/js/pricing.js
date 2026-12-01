@@ -44,7 +44,7 @@
   section.querySelectorAll('[data-pricing-plan]').forEach(link => link.addEventListener('click', () => {
     const form = document.querySelector('#message form');
     if (!form) return;
-    for (const [name, value] of Object.entries({ pricing_plan: link.dataset.pricingPlan, pricing_billing: billing })) {
+    for (const [name, value] of Object.entries({ pricing_plan: link.dataset.pricingPlan, pricing_billing: link.dataset.pricingBilling || billing })) {
       let input = form.querySelector(`input[name="${name}"]`);
       if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.appendChild(input); }
       input.value = value;
