@@ -1213,7 +1213,7 @@ function validateSearchConsoleAnalyzerWorkflow() {
     {
       file: 'chinese-restaurant-phone-answering-service/index.html',
       title: 'Chinese Restaurant Answering Service: AI Ordering | Serviio',
-      description: 'Bilingual AI phone answering and takeout ordering for Chinese restaurants. See how it works, check POS fit, and compare the per-order and monthly phone plans.',
+      description: 'Answer takeout calls and take pickup orders for your Chinese restaurant. Try your own menu in English or Chinese and check how orders reach staff.',
     },
   ];
   for (const expectation of snippetExpectations) {
