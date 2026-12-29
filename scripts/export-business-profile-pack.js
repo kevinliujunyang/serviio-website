@@ -65,11 +65,6 @@ const PROFILE_PRODUCTS = [
     url: 'https://serviio.ai/pos/menusifu-ai-phone-ordering/?utm_source=business_profile_product&utm_medium=organic_listing&utm_campaign=free_search_marketing',
   },
   {
-    name: 'Chowbus AI phone ordering',
-    description: 'AI phone ordering workflow for restaurants using Chowbus.',
-    url: 'https://serviio.ai/pos/chowbus-ai-phone-ordering/?utm_source=business_profile_product&utm_medium=organic_listing&utm_campaign=free_search_marketing',
-  },
-  {
     name: 'Mealkeyway AI phone ordering',
     description: 'AI phone ordering workflow for restaurants using Mealkeyway.',
     url: 'https://serviio.ai/pos/mealkeyway-ai-phone-ordering/?utm_source=business_profile_product&utm_medium=organic_listing&utm_campaign=free_search_marketing',

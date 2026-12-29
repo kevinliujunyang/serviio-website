@@ -1204,11 +1204,6 @@ function validateSearchConsoleAnalyzerWorkflow() {
   }
   const snippetExpectations = [
     {
-      file: 'pos/chowbus-ai-phone-ordering/index.html',
-      title: 'Chowbus AI Phone Ordering for Restaurants - Serviio',
-      description: 'Serviio answers restaurant phone orders and qualifies POS-ready workflows for 39 Miles, Square, Toast, Clover, Chowbus, and Mealkeyway.',
-    },
-    {
       file: 'chinese-restaurant-phone-answering-service/index.html',
       title: 'Chinese Restaurant Answering Service: AI Ordering | Serviio',
       description: 'Answer takeout calls and take pickup orders for your Chinese restaurant. Try your own menu in English or Chinese and check how orders reach staff.',

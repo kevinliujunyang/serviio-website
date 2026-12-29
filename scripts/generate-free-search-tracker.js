@@ -464,18 +464,6 @@ const rows = [
   {
     priority: 'P1',
     channel: 'POS-specific outreach',
-    target: 'Chowbus restaurant consultants',
-    url: 'https://www.chowbus.com/resources/become-a-referral-partner',
-    status: 'not_started',
-    landingPath: '/pos/chowbus-ai-phone-ordering/',
-    source: 'chowbus_pos_consultant',
-    medium: 'partner_referral',
-    anchor: 'Chowbus POS AI phone agent',
-    notes: 'Verified Chowbus referral partner path; evaluate partner/referral fit for Chinese and Asian restaurant leads already using Chowbus workflows.',
-  },
-  {
-    priority: 'P1',
-    channel: 'POS-specific outreach',
     target: 'Mealkeyway restaurant consultants',
     url: 'https://www.mealkeyway.online/',
     status: 'not_started',

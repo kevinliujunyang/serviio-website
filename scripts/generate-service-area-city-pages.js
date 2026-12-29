@@ -10,7 +10,6 @@ const RELATED_POS_LINKS_EN = [
   ['Square POS phone order AI', '/pos/square-ai-phone-ordering/'],
   ['Toast POS phone order AI', '/pos/toast-ai-phone-ordering/'],
   ['Clover POS phone order AI', '/pos/clover-ai-phone-ordering/'],
-  ['Chowbus AI phone ordering', '/pos/chowbus-ai-phone-ordering/'],
   ['Mealkeyway AI phone ordering', '/pos/mealkeyway-ai-phone-ordering/'],
 ];
 const RELATED_POS_LINKS_ZH = [
@@ -20,7 +19,6 @@ const RELATED_POS_LINKS_ZH = [
   ['Square POS 电话订单 AI', '/zh/pos/square-ai-phone-ordering/'],
   ['Toast POS 电话订单 AI', '/zh/pos/toast-ai-phone-ordering/'],
   ['Clover POS 电话订单 AI', '/zh/pos/clover-ai-phone-ordering/'],
-  ['Chowbus AI 电话接单', '/zh/pos/chowbus-ai-phone-ordering/'],
   ['Mealkeyway AI 电话接单', '/zh/pos/mealkeyway-ai-phone-ordering/'],
 ];
 
