@@ -12,7 +12,7 @@ export async function buildPages({ root = resolve(dirname(fileURLToPath(import.m
   output = resolve(output);
   if (output !== resolve(root, 'public-dist')) throw new Error('Output must be public-dist under the project root');
   const files = trackedFiles ?? execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
-  const pages = new Set(['index.html', 'zh/index.html', 'interested.html']);
+  const pages = new Set(['index.html', 'zh/index.html', 'interested.html', 'sms-privacy/index.html', 'sms-terms/index.html']);
   // The public SEO inventory is the allowlist for existing marketing pages.
   const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
   for (const [, loc] of sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)) {
