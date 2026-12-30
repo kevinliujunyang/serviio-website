@@ -1,5 +1,11 @@
 {
   "version": 1,
-  "include": ["/api/account/*"],
+  "include": [
+    "/api/account/*",
+    "/pos/chowbus-ai-phone-ordering",
+    "/pos/chowbus-ai-phone-ordering/",
+    "/zh/pos/chowbus-ai-phone-ordering",
+    "/zh/pos/chowbus-ai-phone-ordering/"
+  ],
   "exclude": []
 }
